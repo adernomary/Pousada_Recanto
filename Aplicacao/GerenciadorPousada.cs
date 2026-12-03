@@ -81,8 +81,9 @@ namespace PousadaRecanto.Aplicacao {
         public void RegistrarConsumo(int NumeroQuarto, string Descricao, decimal ValorUnitario, int Quantidade) {
             Hospedagem hospedagem = BuscarHospededagemAtiva(NumeroQuarto);
             Consumo consumoDaVez = new Consumo(Descricao, ValorUnitario, Quantidade);
+            hospedagem.AdicionarConsumo(consumoDaVez);
         }
-        public Hospedagem RealizarCheckin(int NumeroQuarto) {
+        public Hospedagem RealizarCheckOut(int NumeroQuarto) {
             Hospedagem hospedagem = BuscarHospededagemAtiva(NumeroQuarto);
             hospedagem.Encerrar();
             hospedagem.Quarto.Liberar();

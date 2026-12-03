@@ -5,7 +5,7 @@ namespace PousadaRecanto.Dominio
 {
     internal class Hospedagem{
         private readonly List<Consumo> _consumos = new List<Consumo>();
-        public IReadOnlyList<Consumo> Consumos => new List<Consumo>();
+        public IReadOnlyList<Consumo> Consumos => _consumos;
 
         public Hospede Hospede { get; private set; }
         public Quarto Quarto { get; private set; }
@@ -32,8 +32,10 @@ namespace PousadaRecanto.Dominio
         public void AdicionarConsumo(Consumo ConsumoAtual){
             if (!Ativa)
                 throw new InvalidOperationException("A hospedagem ja foi encerrada.");
+
             if (ConsumoAtual == null)
                 throw new ArgumentException("Informe o consumo.");
+
             _consumos.Add(ConsumoAtual);
         }
         public void Encerrar(){

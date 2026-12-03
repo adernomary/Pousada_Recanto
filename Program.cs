@@ -2,11 +2,17 @@
 using PousadaRecanto.Apresentacao;
 using PousadaRecanto.Dominio;
 using System;
+using System.Globalization;
+using System.Text;
 
 namespace PousadaRecanto{
     internal class Program
     {
         static void Main(string[] args) {
+            Console.OutputEncoding = Encoding.UTF8;
+            CultureInfo.CurrentCulture = new CultureInfo("pt-BR");
+
+
             GerenciadorPousada gerenciadorGeral = new GerenciadorPousada();
             DadosIniciais.Carregar(gerenciadorGeral);
 
